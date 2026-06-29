@@ -5,5 +5,3 @@ packages/
 *.user
 *.suo
 *.log
-*.vsix
-*.nupkg
