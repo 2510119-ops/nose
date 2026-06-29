@@ -1,0 +1,108 @@
+﻿.asiento {
+    width: 50px;
+    height: 50px;
+    margin: 5px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    transition: 0.2s;
+}
+
+    .asiento:hover {
+        opacity: 0.8;
+    }
+
+/* Estado: Libre (Verde) */
+.asiento-libre {
+    background-color: #198754; /* verde */
+    color: white;
+}
+
+/* Estado: Ocupado (gris oscuro) */
+.asiento-ocupado {
+    background-color: #6c757d; /* gris para indicar no disponible */
+    color: white;
+    cursor: not-allowed;
+}
+
+/* Estado: Seleccionado (azul) */
+.asiento-seleccionado {
+    background-color: #0d6efd; /* azul para seleccionado */
+    color: white;
+}
+
+/* Simulación de la pantalla de cine */
+.pantalla {
+    background-color: #f1f5f9;
+    color: #111;
+    text-align: center;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    letter-spacing: 6px;
+    font-weight: 700;
+}
+
+/* Estado: Ocupado (Rojo) - Forzado para que el navegador no lo vuelva gris */
+.asiento-ocupado,
+.asiento-ocupado:disabled {
+    background-color: #dc3545 !important;
+    color: white !important;
+    cursor: not-allowed;
+    opacity: 1; /* Evita que el navegador lo ponga transparente o semi-oculto */
+}
+
+.cuadricula-sala {
+    display: grid;
+    grid-template-columns: repeat(8, 56px);
+    gap: 12px;
+    justify-content: center;
+    margin: 8px auto;
+    padding: 6px 4px;
+}
+
+/* Modificamos ligeramente el margen del asiento individual para que cuadre con el grid */
+.asiento {
+    width: 52px;
+    height: 52px;
+    margin: 0; /* El espacio ahora lo controla el 'gap' del grid */
+    font-weight: 700;
+    border-radius: 10px;
+    border: none;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.asiento:hover:not(.asiento-ocupado) {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(13, 110, 253, 0.12);
+}
+
+/* Selected seat visual (stronger) */
+.asiento-seleccionado {
+    background: linear-gradient(180deg,#0b5ed7,#0a58ca);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(13,110,253,0.22);
+}
+
+/* Seat label inside button */
+.asiento .btn-label { display:block; font-size:0.85rem; }
+
+/* Sidebar summary */
+.seat-summary { text-align:left; }
+.seat-summary h6 { margin-bottom: .5rem; }
+.selected-list { display:flex; flex-wrap:wrap; gap:8px; }
+.selected-pill { background:#0d6efd; color:#fff; padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.9rem; }
+
+/* Small responsiveness */
+@media (max-width: 768px){
+    .cuadricula-sala { grid-template-columns: repeat(8, 44px); gap:8px; }
+    .asiento { width:44px; height:44px; border-radius:8px }
+}
+
+/* Page centering helpers */
+.seat-page-wrap{min-height:calc(100vh - 160px);display:flex;align-items:center;justify-content:center;padding:40px 16px}
+.seat-card{width:100%;max-width:980px;padding:22px}
+
+/* Right panel adjustments */
+.seat-summary{background:transparent;padding:14px;border-radius:10px;border:1px solid rgba(2,6,23,0.04);}
+.selected-list{min-height:44px; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
